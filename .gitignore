@@ -1,0 +1,10 @@
+node_modules
+web/node_modules
+web/dist
+web/dist-demo
+.env
+.env.local
+.DS_Store
+*.log
+.impeccable
+.impeccable-cache

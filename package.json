@@ -1,0 +1,31 @@
+{
+  "name": "tower-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run dev:server & bun run dev:web",
+    "dev:server": "bun --watch src/server.ts",
+    "dev:web": "cd web && bun run dev",
+    "build": "cd web && bun run build",
+    "build:demo": "bun run demo:build",
+    "start": "NODE_ENV=production bun src/server.ts",
+    "typecheck": "tsc --noEmit && cd web && tsc --noEmit",
+    "lint": "bunx biome check --error-on-warnings .",
+    "test": "bun test",
+    "verify": "bun scripts/verify.ts",
+    "verify:fast": "bun scripts/verify.ts --fast",
+    "verify:full": "bun scripts/verify.ts --full",
+    "review:pre-prod": "bun scripts/review-pre-prod.ts",
+    "smoke:dev": "bash deploy/smoke-dev.sh",
+    "demo:build": "cd web && bun run build:demo"
+  },
+  "dependencies": {
+    "hono": "^4.7.10"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/bun": "^1.2.10",
+    "typescript": "^5.8.3"
+  }
+}

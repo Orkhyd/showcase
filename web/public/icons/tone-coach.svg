@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Tone Coach</title>
+  <rect width="32" height="32" rx="4" fill="#C94B2B"/>
+  <path d="M7 22 L13 22 L17 10 L25 10" fill="none" stroke="#F7F3EA" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
