@@ -243,6 +243,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       "Visual designer for Business Central and NAV RDLC layouts with a live PDF preview from the real ReportViewerCore engine, sample data built from the AL source, a VB expression editor, and an MCP server so AI agents can edit a layout and diff it against a target PDF.",
     category: "workbench",
     access: "pangolin",
+    demoUrl: "https://rdlc-studio-demo.orkhyd.com",
+    repoUrl: "https://github.com/Orkhyd/rdlc-studio",
     runtime: ".NET 8 · React",
     database: "RDLC files on disk",
     stack: ["React", ".NET 8", "ReportViewerCore", "PDFium", "MCP"],
