@@ -211,6 +211,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       "Local Mandarin Chinese tone studio pairing Praat/Parselmouth F0 pitch tracking, a 4×5 tone-pair mastery matrix with sandhi rules, native Edge TTS references, and a live Chao inkstone pitch scope.",
     category: "learning",
     access: "pangolin",
+    demoUrl: "https://tone-coach-demo.orkhyd.com",
+    repoUrl: "https://github.com/Orkhyd/tone-coach-demo",
     runtime: "Python 3.14 · FastAPI",
     database: "Disk TTS cache",
     stack: ["FastAPI", "Parselmouth", "NumPy", "SciPy", "Edge TTS", "SVG Chao"],
