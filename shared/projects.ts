@@ -11,6 +11,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       "Effect TS v4 Discord bot and web portal orchestrating friend-group movie nights: Radarr/Sonarr requests, SurrealDB watch history, sagas, French audio muxing, Blu-ray encoding, and watch-room ticket entry.",
     category: "cinema",
     access: "pangolin",
+    demoUrl: "https://limblight-demo.orkhyd.com",
+    repoUrl: "https://github.com/Orkhyd/limblight",
     runtime: "Bun · Effect TS v4",
     database: "SurrealDB",
     stack: ["Bun", "Effect TS", "Discord.js", "SurrealDB", "React", "FFmpeg"],
@@ -18,7 +20,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       "Discord slash commands & interactive carousels for movie-night voting",
       "Signed ticket door (/room/<id>) authenticating friends into limb-rum",
       "Automated Radarr/Sonarr webhooks, UHD downscaling & French audio muxing",
-      "Standalone static demo site mirrored via unprivileged Nginx",
+      "Public static demo of the web portal on a scrambled, pseudonymous archive",
     ],
     metrics: [
       { label: "Gateway", value: "Pangolin" },
