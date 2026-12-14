@@ -282,7 +282,9 @@ describe("URL overrides", () => {
       expect(service.lanUrl).toBe(LAN[project.id]);
     }
     expect(payload.services.limblight.demoUrl).toBe(DEMO.limblight);
-    expect(payload.services["limb-rum"].demoUrl).toBeUndefined();
+    expect(payload.services["limb-rum"].demoUrl).toBe(
+      TOWER_PROJECTS.find((project) => project.id === "limb-rum")?.demoUrl,
+    );
   });
 
   test("demoUrl falls back to the public catalog value and can be overridden", async () => {
