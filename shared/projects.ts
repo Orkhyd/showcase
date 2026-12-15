@@ -153,7 +153,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       "Self-hosted family portal: a shared shopping list sorted by shop section and route, a color-coded calendar with birthdays and live ICS feeds, gift wishlists where owners never see buyers, outing ideas with date polls, family recipes, and photo & PDF folders.",
     category: "home",
     access: "pangolin",
-    demoUrl: "https://familly-demo.orkhyd.com",
+    demoUrl: "https://familly-app-demo.orkhyd.com",
     repoUrl: "https://github.com/Orkhyd/familly-demo",
     runtime: "Bun · FullCalendar · PWA",
     database: "bun:sqlite",
