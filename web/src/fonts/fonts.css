@@ -83,3 +83,30 @@
   unicode-range:
     U+61-7a, U+e0-e1, U+e4, U+e8-e9, U+eb-ed, U+ef, U+f2-f3, U+f6, U+f9-fa, U+fc-fd, U+ff, U+101, U+107, U+10d, U+10f, U+113, U+11b, U+12b, U+13a, U+13e, U+144, U+148, U+14d, U+155, U+159, U+15b, U+161, U+165, U+16b, U+17a, U+17e, U+1ce, U+1d0, U+1d2, U+1d4, U+1d6, U+1d8, U+1da, U+1dc, U+1df, U+1e7, U+1e9, U+1f0, U+1f5, U+1f9, U+21f, U+22b, U+233, U+300-301, U+304, U+308, U+30c, U+1e15, U+1e17, U+1e21, U+1e27, U+1e2f, U+1e31, U+1e3f, U+1e51, U+1e53, U+1e55, U+1e7b, U+1e81, U+1e83, U+1e85, U+1e8d, U+1e97, U+1ef3, U+4e2d, U+4f60, U+51c6, U+56fd, U+597d, U+7535, U+8bdd, U+8c22;
 }
+@font-face {
+  font-family: "Gentium Book Plus";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./gentium-book-plus-400-subset.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+B7, U+E6, U+F0, U+14B, U+250-252, U+254, U+259-25D, U+261, U+26A-26B, U+279, U+27E, U+281, U+283, U+28A, U+28C, U+292, U+294, U+2B0, U+2C8, U+2CC, U+2D0, U+3B8, U+2013, U+2019;
+}
+@font-face {
+  font-family: "Gentium Book Plus";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./gentium-book-plus-700-subset.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+B7, U+E6, U+F0, U+14B, U+250-252, U+254, U+259-25D, U+261, U+26A-26B, U+279, U+27E, U+281, U+283, U+28A, U+28C, U+292, U+294, U+2B0, U+2C8, U+2CC, U+2D0, U+3B8, U+2013, U+2019;
+}
+@font-face {
+  font-family: "Noto Sans Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./noto-sans-mono-subset.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+B7, U+E6, U+F0, U+14B, U+250-252, U+254, U+259-25D, U+261, U+26A-26B, U+279, U+27E, U+281, U+283, U+28A, U+28C, U+292, U+294, U+2B0, U+2C8, U+2CC, U+2D0, U+3B8, U+2013, U+2019;
+}

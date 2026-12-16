@@ -14,6 +14,13 @@ Noto Serif SC
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 Noto is a trademark of Google LLC.
 
+Gentium Book Plus (subset served by Google Fonts, unmodified)
+Copyright (c) 2003-2022 SIL International (http://www.sil.org/),
+with Reserved Font Names "Gentium" and "SIL".
+
+Noto Sans Mono
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------

@@ -10,14 +10,15 @@ interface RouteMapProps {
 }
 
 const POSITIONS: Record<ProjectId, { x: number; y: number }> = {
-  limblight: { x: 17, y: 20 },
-  "limb-rum": { x: 49, y: 11 },
-  "c-limb": { x: 15, y: 62 },
-  "records-recap": { x: 82, y: 70 },
-  familly: { x: 30, y: 89 },
-  "az900-trainer": { x: 64, y: 90 },
-  "tone-coach": { x: 84, y: 28 },
-  "rdlc-studio": { x: 86, y: 49 },
+  limblight: { x: 16, y: 22 },
+  "limb-rum": { x: 43, y: 11 },
+  "c-limb": { x: 14, y: 62 },
+  "records-recap": { x: 83, y: 75 },
+  familly: { x: 29, y: 89 },
+  "az900-trainer": { x: 60, y: 90 },
+  "tone-coach": { x: 72, y: 13 },
+  "rdlc-studio": { x: 86, y: 54 },
+  paragraffe: { x: 85, y: 33 },
 };
 
 const HUB = { x: 50, y: 50 };
@@ -167,8 +168,8 @@ export function RouteMap({ category, selectedId, onSelect }: RouteMapProps) {
             <h3>Keys</h3>
             <ul className="keys">
               <li>
-                <span className="kbd">1</span>–<span className="kbd">8</span> pull a ticket, again
-                to open it
+                <span className="kbd">1</span>–<span className="kbd">{PROJECTS.length}</span> pull a
+                ticket, again to open it
               </li>
               <li>
                 <span className="kbd">/</span> or <span className="kbd">Ctrl K</span> open the

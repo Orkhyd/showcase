@@ -4,7 +4,7 @@ export function Colophon({ feed }: { feed: FeedState }) {
   return (
     <footer className="colophon">
       <div className="colophon-inner">
-        <p>Tower Showcase · eight projects self-hosted on {feed.payload.host}</p>
+        <p>Tower Showcase · nine projects self-hosted on {feed.payload.host}</p>
         <p>
           Previews run on made-up sample data and never touch the real apps.
           {feed.source === "live" ? " Status is live from tower." : " Status shown is a demo."}

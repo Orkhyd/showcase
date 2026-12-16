@@ -5,6 +5,7 @@ import { CLimbPreview } from "./CLimbPreview";
 import { FamillyPreview } from "./FamillyPreview";
 import { LimbRumPreview } from "./LimbRumPreview";
 import { LimblightPreview } from "./LimblightPreview";
+import { ParagraffePreview } from "./ParagraffePreview";
 import { RdlcStudioPreview } from "./RdlcStudioPreview";
 import { RecordsRecapPreview } from "./RecordsRecapPreview";
 import { ToneCoachPreview } from "./ToneCoachPreview";
@@ -22,6 +23,7 @@ const PATHS: Record<ProjectId, string> = {
   "az900-trainer": "az900-trainer/review",
   "tone-coach": "tone-coach/studio",
   "rdlc-studio": "rdlc-studio/design/SalesInvoice.rdlc",
+  paragraffe: "paragraffe/studio",
 };
 
 function Body({ id, onJump }: { id: ProjectId } & PreviewProps) {
@@ -42,6 +44,8 @@ function Body({ id, onJump }: { id: ProjectId } & PreviewProps) {
       return <ToneCoachPreview />;
     case "rdlc-studio":
       return <RdlcStudioPreview />;
+    case "paragraffe":
+      return <ParagraffePreview />;
   }
 }
 

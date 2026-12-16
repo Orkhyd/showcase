@@ -34,7 +34,7 @@ export function Roll({
 }: RollProps) {
   return (
     <nav className="roll" aria-label="Project roll">
-      <h2 className="roll-title">Eight tickets on tower</h2>
+      <h2 className="roll-title">Nine tickets on tower</h2>
       <fieldset className="classes" aria-label="Filter by class">
         {CATEGORIES.map((entry) => (
           <button

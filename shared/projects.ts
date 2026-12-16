@@ -279,6 +279,40 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       ink: "#1D2129",
     },
   },
+  {
+    id: "paragraffe",
+    hotkey: "9",
+    name: "Paragraffe",
+    codename: "paragraffe",
+    tagline: "Editorial reading studio for English pronunciation",
+    summary:
+      "Read a full English paragraph aloud and get it back marked like an editor's proof: the correct IPA between the lines, Azure AI Speech scores for every phoneme, and notes on the sounds French speakers trip over (th, initial h, /ɪ/ vs /iː/, word stress, -ed, /ɹ/, dark /ɫ/). A SQLite Phoneme Ledger tracks which ones are still weak.",
+    category: "learning",
+    access: "pangolin",
+    demoUrl: "https://paragraffe-demo.orkhyd.com",
+    repoUrl: "https://github.com/Orkhyd/paragraffe-demo",
+    runtime: "Bun · React 19",
+    database: "SQLite",
+    stack: ["Bun", "React 19", "SQLite", "Azure Speech", "Web Audio", "CMUdict"],
+    highlights: [
+      "Marked Proof: corrections and interlinear IPA arrive without moving a line of the text",
+      "Seven French-speaker trap families, each with a tongue, lip or breath note and a self-test",
+      "en-US and en-GB, long readings split at pauses, and unscored values shown as not scored",
+      "Public static demo running the app in the browser on SQLite WASM",
+    ],
+    metrics: [
+      { label: "Engine", value: "Azure IPA" },
+      { label: "Accents", value: "en-US / GB" },
+      { label: "Drills", value: "7 traps" },
+    ],
+    connectsTo: [],
+    palette: {
+      accent: "#164C81",
+      accentSoft: "rgba(22, 76, 129, 0.14)",
+      surface: "#F8F6F1",
+      ink: "#181E29",
+    },
+  },
 ] as const;
 
 export const PROJECT_CATEGORIES = [
@@ -301,6 +335,7 @@ export function getDemoStatusPayload(): StatusPayload {
     "az900-trainer": 8,
     "tone-coach": 12,
     "rdlc-studio": 21,
+    paragraffe: 15,
   };
   const services = Object.fromEntries(
     TOWER_PROJECTS.map((project) => {

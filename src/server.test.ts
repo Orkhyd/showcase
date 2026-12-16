@@ -7,6 +7,7 @@ import type { ProjectId, StatusPayload } from "../shared/types";
 import { type FetchLike, parseUrlOverrides } from "./probes";
 import { createApp } from "./server";
 
+const TOTAL = TOWER_PROJECTS.length;
 const SECRET = "top-secret-outside-root";
 
 function perProject(build: (id: ProjectId, index: number) => string): Record<ProjectId, string> {
@@ -114,7 +115,7 @@ describe("GET /api/status", () => {
     const { response, payload } = await getStatus(app);
     expect(response.status).toBe(200);
     expect(payload.mode).toBe("demo");
-    expect(payload.totalCount).toBe(TOWER_PROJECTS.length);
+    expect(payload.totalCount).toBe(TOTAL);
     expect(Object.values(payload.services).every((service) => service.state === "demo")).toBe(true);
     expect(calls).toHaveLength(0);
   });
@@ -134,6 +135,11 @@ describe("GET /api/status", () => {
     }
     expect(raw).not.toContain(DEMO.limblight);
     expect(payload.host).toBe("tower");
+  });
+
+  test("the catalog holds nine projects on consecutive hotkeys", () => {
+    expect(TOWER_PROJECTS.map((project) => project.hotkey).join("")).toBe("123456789");
+    expect(getDemoStatusPayload().totalCount).toBe(9);
   });
 
   test("getDemoStatusPayload only exposes public demo URLs", () => {
@@ -159,8 +165,8 @@ describe("GET /api/status", () => {
     expect(response.status).toBe(200);
     expect(payload.mode).toBe("live");
     expect(payload.host).toBe("tower-test");
-    expect(payload.totalCount).toBe(8);
-    expect(payload.onlineCount).toBe(5);
+    expect(payload.totalCount).toBe(TOTAL);
+    expect(payload.onlineCount).toBe(TOTAL - 3);
     expect(payload.services.limblight.state).toBe("online");
     expect(payload.services.limblight.httpStatus).toBe(200);
     expect(typeof payload.services.limblight.latencyMs).toBe("number");
@@ -183,7 +189,7 @@ describe("GET /api/status", () => {
     expect(performance.now() - started).toBeLessThan(1000);
     expect(payload.services.familly.state).toBe("offline");
     expect(payload.services.familly.latencyMs).toBeNull();
-    expect(payload.onlineCount).toBe(7);
+    expect(payload.onlineCount).toBe(TOTAL - 1);
   });
 
   test("probes the verified internal endpoints", async () => {
@@ -201,8 +207,8 @@ describe("GET /api/status", () => {
     expect(payload.services.familly.state).toBe("offline");
     expect(payload.services.familly.httpStatus).toBeNull();
     expect(payload.services.familly.latencyMs).toBeNull();
-    expect(payload.onlineCount).toBe(7);
-    expect(calls).toHaveLength(7);
+    expect(payload.onlineCount).toBe(TOTAL - 1);
+    expect(calls).toHaveLength(TOTAL - 1);
     expect(calls).not.toContain(PROBES.familly);
   });
 
@@ -232,25 +238,25 @@ describe("status cache", () => {
       now: () => clock,
     });
     await getStatus(app);
-    expect(calls).toHaveLength(8);
+    expect(calls).toHaveLength(TOTAL);
     clock = 9_999;
     await getStatus(app);
-    expect(calls).toHaveLength(8);
+    expect(calls).toHaveLength(TOTAL);
     await getStatus(app, "/api/status?refresh=1");
-    expect(calls).toHaveLength(16);
+    expect(calls).toHaveLength(TOTAL * 2);
     clock = 19_998;
     await getStatus(app);
-    expect(calls).toHaveLength(16);
+    expect(calls).toHaveLength(TOTAL * 2);
     clock = 19_999;
     await getStatus(app);
-    expect(calls).toHaveLength(24);
+    expect(calls).toHaveLength(TOTAL * 3);
   });
 
   test("shares one probe round between concurrent requests", async () => {
     const { fetchImpl, calls } = buildFetch();
     const app = createApp({ env: ENV, fetchImpl, staticDir });
     await Promise.all([app.request("/api/status"), app.request("/api/status")]);
-    expect(calls).toHaveLength(8);
+    expect(calls).toHaveLength(TOTAL);
   });
 });
 
@@ -344,7 +350,7 @@ describe("URL overrides", () => {
     };
     const app = createApp({ env, fetchImpl, staticDir });
     const { payload } = await getStatus(app);
-    expect(calls).toHaveLength(7);
+    expect(calls).toHaveLength(TOTAL - 1);
     expect(payload.services["tone-coach"].state).toBe("offline");
     expect(payload.services["tone-coach"].liveUrl).toBeUndefined();
     expect(payload.services.limblight.liveUrl).toBe(LIVE.limblight);

@@ -6,7 +6,8 @@ export type ProjectId =
   | "familly"
   | "az900-trainer"
   | "tone-coach"
-  | "rdlc-studio";
+  | "rdlc-studio"
+  | "paragraffe";
 
 export type ProjectCategory = "cinema" | "music" | "home" | "learning" | "workbench";
 
