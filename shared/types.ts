@@ -47,6 +47,8 @@ export interface ProjectItem {
     accentSoft: string;
     surface: string;
     ink: string;
+    flood: string;
+    onFlood: string;
   };
 }
 

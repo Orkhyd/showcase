@@ -1,8 +1,8 @@
 These fonts are self-hosted and licensed under the SIL Open Font License,
 Version 1.1, reproduced below. Each family keeps its own copyright notice.
 
-Archivo
-Copyright 2019 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Schibsted Grotesk
+Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
 
 Big Shoulders
 Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getDemoStatusPayload } from "../../../shared/projects";
-import type { ServiceState, StatusPayload } from "../../../shared/types";
+import type { StatusPayload } from "../../../shared/types";
 import { type LinkMap, buildLinks } from "./links";
 
 export const DEMO_BUILD = import.meta.env.VITE_DEMO_MODE === "true";
@@ -130,23 +130,4 @@ export function useTowerFeed(
   );
 
   return { ...state, refresh, links };
-}
-
-export const STATE_STAMP: Record<ServiceState, { word: string; detail: string }> = {
-  online: { word: "Open", detail: "Answering normally" },
-  degraded: { word: "Delayed", detail: "Answering slowly or with errors" },
-  offline: { word: "Closed", detail: "Not answering" },
-  demo: { word: "Demo", detail: "Synthetic status for the public showcase" },
-};
-
-export function formatLatency(latency: number | null): string {
-  return latency === null ? "—" : `${latency} ms`;
-}
-
-export function formatClock(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) {
-    return "--:--:--";
-  }
-  return date.toLocaleTimeString("en-GB", { hour12: false });
 }

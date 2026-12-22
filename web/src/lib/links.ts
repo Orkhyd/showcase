@@ -72,21 +72,7 @@ export function launchTarget(links: ProjectLinks, route: RoutePreference): Launc
   return null;
 }
 
-export function lanPort(links: ProjectLinks): string | null {
-  if (!links.lan) {
-    return null;
-  }
-  try {
-    return new URL(links.lan).port || null;
-  } catch {
-    return null;
-  }
-}
-
-export function openLabel(name: string, target: LaunchTarget | null): string {
-  if (target === null) {
-    return `${name} runs privately`;
-  }
+export function openLabel(name: string, target: LaunchTarget): string {
   if (target.kind === "demo") {
     return `Open ${name} demo`;
   }

@@ -1,20 +1,25 @@
-import type { FeedState } from "../lib/status";
+interface ColophonProps {
+  live: boolean;
+  onVisitorView: (() => void) | null;
+}
 
-export function Colophon({ feed }: { feed: FeedState }) {
+export function Colophon({ live, onVisitorView }: ColophonProps) {
   return (
-    <footer className="colophon">
-      <div className="colophon-inner">
-        <p>Tower Showcase · nine projects self-hosted on {feed.payload.host}</p>
-        <p>
-          Previews run on made-up sample data and never touch the real apps.
-          {feed.source === "live" ? " Status is live from tower." : " Status shown is a demo."}
-        </p>
-        <p>
-          <a href="https://github.com/Orkhyd/showcase" target="_blank" rel="noopener noreferrer">
-            Source on GitHub
-          </a>
-        </p>
-      </div>
+    <footer className="ix-colophon">
+      <p>
+        Previews run on made-up sample data and never touch the real apps.
+        {live ? " Status is live." : null}
+      </p>
+      <p>
+        <a href="https://github.com/Orkhyd/showcase" target="_blank" rel="noopener noreferrer">
+          Source of this page
+        </a>
+        {onVisitorView ? (
+          <button type="button" onClick={onVisitorView}>
+            See it as a visitor
+          </button>
+        ) : null}
+      </p>
     </footer>
   );
 }

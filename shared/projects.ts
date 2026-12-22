@@ -6,7 +6,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "1",
     name: "Limblight",
     codename: "effectbot",
-    tagline: "Movie-night hub, Discord bot & media pipeline",
+    tagline: "Friends vote on tonight's film in Discord, and the server gets it ready.",
     summary:
       "Effect TS v4 Discord bot and web portal orchestrating friend-group movie nights: Radarr/Sonarr requests, SurrealDB watch history, sagas, French audio muxing, Blu-ray encoding, and watch-room ticket entry.",
     category: "cinema",
@@ -36,6 +36,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(229, 160, 13, 0.16)",
       surface: "#0F0D09",
       ink: "#F7F3EA",
+      flood: "#E5A00D",
+      onFlood: "#14100A",
     },
   },
   {
@@ -43,7 +45,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "2",
     name: "limb-rum",
     codename: "limb-rum",
-    tagline: "Zero-screen-share synchronized cinema rooms",
+    tagline: "Watch films together, in sync, straight from the home library.",
     summary:
       "Watch-party server streaming original movie files directly from the Unraid library in frame-locked sync over WebSockets, with Intel Quick Sync adaptive fallback, moment markers, and live Shazam song recognition.",
     category: "cinema",
@@ -73,6 +75,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(255, 188, 0, 0.16)",
       surface: "#15181D",
       ink: "#E8ECF2",
+      flood: "#20242C",
+      onFlood: "#FFCF40",
     },
   },
   {
@@ -80,7 +84,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "3",
     name: "c-limb",
     codename: "c-limb",
-    tagline: "Frame-accurate library clip cutter for Discord",
+    tagline: "Cut a scene from any film in the library and post it to Discord.",
     summary:
       "Browser-based clip studio wired straight into the home movie library with DaVinci Resolve-style keyboard shortcuts, lossless preview, and instant share links that embed inline inside Discord.",
     category: "cinema",
@@ -107,6 +111,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(255, 188, 0, 0.14)",
       surface: "#15181D",
       ink: "#D8DBE0",
+      flood: "#FFC61A",
+      onFlood: "#15181D",
     },
   },
   {
@@ -114,7 +120,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "4",
     name: "Records Recap",
     codename: "records-recap",
-    tagline: "Last.fm full-album detector & RYM diary companion",
+    tagline: "Notices when I finish an album and asks me to rate it.",
     summary:
       "Personal music companion polling Last.fm every 5 minutes to detect completed non-single album listens, sending 1-tap Telegram rating prompts on RYM's 10-step scale and syncing a Firefox/Chrome WXT sidebar.",
     category: "music",
@@ -141,6 +147,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(139, 92, 246, 0.16)",
       surface: "#161224",
       ink: "#F3EEFF",
+      flood: "#7C3AED",
+      onFlood: "#FFFFFF",
     },
   },
   {
@@ -148,7 +156,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "5",
     name: "Familly",
     codename: "familly",
-    tagline: "Family shopping list, shared calendar & spoiler-free wishlists",
+    tagline: "One shopping list, calendar and gift list for the whole family.",
     summary:
       "Self-hosted family portal: a shared shopping list sorted by shop section and route, a color-coded calendar with birthdays and live ICS feeds, gift wishlists where owners never see buyers, outing ideas with date polls, family recipes, and photo & PDF folders.",
     category: "home",
@@ -175,6 +183,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(255, 79, 26, 0.16)",
       surface: "#1C1411",
       ink: "#FFF4E0",
+      flood: "#FF5A28",
+      onFlood: "#1A0F0A",
     },
   },
   {
@@ -182,7 +192,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "6",
     name: "AZ-900 Trainer",
     codename: "az900-trainer",
-    tagline: "FSRS spaced-repetition Azure Fundamentals coach",
+    tagline: "Flashcards for the Azure AZ-900 exam, timed for when you'd forget.",
     summary:
       "Adaptive Microsoft Azure AZ-900 certification trainer pairing FSRS memory scheduling with Gemini-assisted explanations and domain mastery analytics inside a fast React/Vite PWA.",
     category: "learning",
@@ -209,6 +219,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(56, 189, 248, 0.16)",
       surface: "#071324",
       ink: "#E6F4FE",
+      flood: "#38BDF8",
+      onFlood: "#04121F",
     },
   },
   {
@@ -216,7 +228,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "7",
     name: "Tone Coach",
     codename: "tone-coach",
-    tagline: "Mandarin pitch-tracking & tone-pair studio",
+    tagline: "Say a Mandarin word and see whether your tones match.",
     summary:
       "Local Mandarin Chinese tone studio pairing Praat/Parselmouth F0 pitch tracking, a 4×5 tone-pair mastery matrix with sandhi rules, native Edge TTS references, and a live Chao inkstone pitch scope.",
     category: "learning",
@@ -243,6 +255,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(214, 69, 39, 0.18)",
       surface: "#1B1B22",
       ink: "#ECE9E2",
+      flood: "#C2411F",
+      onFlood: "#FFFFFF",
     },
   },
   {
@@ -250,7 +264,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "8",
     name: "RDLC Studio",
     codename: "rdlc-studio",
-    tagline: "WYSIWYG designer for Business Central reports",
+    tagline: "Design Business Central reports and see the real PDF as you work.",
     summary:
       "Visual designer for Business Central and NAV RDLC layouts with a live PDF preview from the real ReportViewerCore engine, sample data built from the AL source, a VB expression editor, and an MCP server so AI agents can edit a layout and diff it against a target PDF.",
     category: "workbench",
@@ -277,6 +291,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(15, 108, 189, 0.12)",
       surface: "#F3F4F6",
       ink: "#1D2129",
+      flood: "#0F6CBD",
+      onFlood: "#FFFFFF",
     },
   },
   {
@@ -284,7 +300,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     hotkey: "9",
     name: "Paragraffe",
     codename: "paragraffe",
-    tagline: "Editorial reading studio for English pronunciation",
+    tagline: "Read English aloud and get your pronunciation marked like a proof.",
     summary:
       "Read a full English paragraph aloud and get it back marked like an editor's proof: the correct IPA between the lines, Azure AI Speech scores for every phoneme, and notes on the sounds French speakers trip over (th, initial h, /ɪ/ vs /iː/, word stress, -ed, /ɹ/, dark /ɫ/). A SQLite Phoneme Ledger tracks which ones are still weak.",
     category: "learning",
@@ -311,6 +327,8 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       accentSoft: "rgba(22, 76, 129, 0.14)",
       surface: "#F8F6F1",
       ink: "#181E29",
+      flood: "#164C81",
+      onFlood: "#F8F6F1",
     },
   },
 ] as const;
