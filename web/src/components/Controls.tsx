@@ -7,6 +7,7 @@ interface ControlsProps {
   selected: ProjectItem;
   canOpen: boolean;
   visitor: boolean;
+  hasLan: boolean;
   route: RoutePreference;
   onRoute: (route: RoutePreference) => void;
   onLive: () => void;
@@ -22,6 +23,7 @@ export function Controls({
   selected,
   canOpen,
   visitor,
+  hasLan,
   route,
   onRoute,
   onLive,
@@ -38,7 +40,7 @@ export function Controls({
           "Type a name, then Enter"
         )}
       </output>
-      {visitor ? null : (
+      {hasLan ? (
         <fieldset aria-label="Open links through">
           {ROUTES.map((option) => (
             <button
@@ -52,7 +54,7 @@ export function Controls({
             </button>
           ))}
         </fieldset>
-      )}
+      ) : null}
       {visitor && !DEMO_BUILD ? (
         <button type="button" onClick={onLive}>
           Back to live

@@ -37,6 +37,7 @@ export function App() {
   const visitor = feedMode === "demo";
   const expanded = !narrow || unfolded;
   const selected = projectById(selection.id);
+  const hasLan = Object.values(feed.links).some((links) => links.lan);
 
   const changeFeed = useCallback((mode: FeedMode) => {
     setFeedMode(mode);
@@ -121,6 +122,7 @@ export function App() {
         selected={selected}
         canOpen={launchTarget(feed.links[selected.id], route) !== null}
         visitor={visitor}
+        hasLan={hasLan}
         route={route}
         onRoute={changeRoute}
         onLive={() => changeFeed("live")}

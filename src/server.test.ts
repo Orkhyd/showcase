@@ -137,9 +137,9 @@ describe("GET /api/status", () => {
     expect(payload.host).toBe("tower");
   });
 
-  test("the catalog holds nine projects on consecutive hotkeys", () => {
-    expect(TOWER_PROJECTS.map((project) => project.hotkey).join("")).toBe("123456789");
-    expect(getDemoStatusPayload().totalCount).toBe(9);
+  test("the catalog holds ten projects on consecutive hotkeys", () => {
+    expect(TOWER_PROJECTS.map((project) => project.hotkey).join("")).toBe("1234567890");
+    expect(getDemoStatusPayload().totalCount).toBe(10);
   });
 
   test("getDemoStatusPayload only exposes public demo URLs", () => {
@@ -370,6 +370,79 @@ describe("internal URL exposure", () => {
     for (const project of TOWER_PROJECTS) {
       expect(payload.services[project.id].liveUrl).toBe(LIVE[project.id]);
     }
+  });
+});
+
+describe("private links stay at home", () => {
+  const octets = (...parts: number[]) => parts.join(".");
+  const status = async (url: string, headers: Record<string, string> = {}) => {
+    const { fetchImpl } = buildFetch();
+    const app = createApp({ env: ENV, fetchImpl, staticDir });
+    const response = await app.request(url, { headers });
+    const body = await response.text();
+    return { body, payload: JSON.parse(body) as StatusPayload };
+  };
+
+  test("a public host name gets no LAN link, even with refresh, and keeps the rest", async () => {
+    for (const path of ["/api/status", "/api/status?refresh=1"]) {
+      const { body, payload } = await status(`https://showcase.example.com${path}`);
+      expect(body).not.toContain("lanUrl");
+      expect(body).not.toContain(".lan.example.com");
+      expect(payload.services.limblight.liveUrl).toBe(LIVE.limblight);
+      expect(payload.services.limblight.demoUrl).toBe(DEMO.limblight);
+    }
+  });
+
+  test("a tailnet or private live link is replaced by nothing in public, and kept at home", async () => {
+    const tailnet = `https://${["homebox", "example", "ts", "net"].join(".")}:8444`;
+    const { fetchImpl } = buildFetch();
+    const live = { ...LIVE, "records-recap": tailnet, familly: `http://${octets(10, 0, 0, 5)}` };
+    const env = { ...ENV, TOWER_LIVE_URLS_JSON: JSON.stringify(live) };
+    const app = createApp({ env, fetchImpl, staticDir });
+    const read = async (url: string) =>
+      ((await (await app.request(url)).json()) as StatusPayload).services;
+    const outside = await read("https://showcase.example.com/api/status");
+    expect(outside["records-recap"].liveUrl).toBeUndefined();
+    expect(outside["records-recap"].demoUrl).toBeDefined();
+    expect(outside["records-recap"].state).toBe("online");
+    expect(outside.familly.liveUrl).toBeUndefined();
+    expect(outside.limblight.liveUrl).toBe(LIVE.limblight);
+    const home = await read("http://homebox/api/status");
+    expect(home["records-recap"].liveUrl).toBe(tailnet);
+  });
+
+  test("a proxied request gets none, whatever host it claims", async () => {
+    for (const header of ["x-forwarded-for", "x-forwarded-host", "x-real-ip", "forwarded"]) {
+      const { body } = await status("http://homebox/api/status", { [header]: "visitor" });
+      expect(body).not.toContain("lanUrl");
+    }
+  });
+
+  test("look-alike and public addresses get none", async () => {
+    for (const host of ["10.example.com", "homebox.local.example.com", octets(8, 8, 8, 8)]) {
+      const { body } = await status(`http://${host}/api/status`);
+      expect(body).not.toContain("lanUrl");
+    }
+  });
+
+  test("a direct request at home keeps them", async () => {
+    for (const host of [
+      "homebox",
+      "homebox.local",
+      octets(192, 168, 1, 20),
+      octets(100, 90, 1, 2),
+    ]) {
+      const { payload } = await status(`http://${host}/api/status`);
+      expect(payload.services.limblight.lanUrl).toBe(LAN.limblight);
+    }
+  });
+
+  test("a public request does not strip the cached payload for the next one at home", async () => {
+    const { fetchImpl } = buildFetch();
+    const app = createApp({ env: ENV, fetchImpl, staticDir });
+    await app.request("https://showcase.example.com/api/status");
+    const response = await app.request("http://homebox/api/status");
+    expect(await response.text()).toContain("lanUrl");
   });
 });
 

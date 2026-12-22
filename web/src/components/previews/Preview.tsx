@@ -2,6 +2,7 @@ import type { ProjectId, ProjectItem } from "../../../../shared/types";
 import { paletteStyle } from "../../lib/projects";
 import { AzPreview } from "./AzPreview";
 import { CLimbPreview } from "./CLimbPreview";
+import { CorporePreview } from "./CorporePreview";
 import { FamillyPreview } from "./FamillyPreview";
 import { LimbRumPreview } from "./LimbRumPreview";
 import { LimblightPreview } from "./LimblightPreview";
@@ -34,6 +35,8 @@ function Body({ id, onJump }: { id: ProjectId } & PreviewProps) {
       return <RdlcStudioPreview />;
     case "paragraffe":
       return <ParagraffePreview />;
+    case "corpore":
+      return <CorporePreview />;
   }
 }
 

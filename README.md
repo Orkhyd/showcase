@@ -20,4 +20,4 @@ Serve `web/dist-demo/` with any static server.
 
 ## License
 
-MIT, see `LICENSE`.
+The code is MIT, see `LICENSE`. The fonts are under the SIL Open Font License, see `web/src/fonts/OFL.txt`. In the Corpore preview, skin and drawing come from Leonardo da Vinci (public domain); muscle and bone are cut out and recoloured from plates by Jan Wandelaar, 1747, Wellcome Collection, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

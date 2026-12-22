@@ -331,6 +331,42 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       onFlood: "#F8F6F1",
     },
   },
+  {
+    id: "corpore",
+    hotkey: "0",
+    name: "Corpore",
+    codename: "corpore",
+    tagline: "Watch your habits sink from skin to muscle to bone.",
+    summary:
+      "A habit tracker that shows how deep each habit has gone. The same habits appear three ways: cuttings pinned on Leonardo's Vitruvian Man, islands that grow into land on an old sea chart, and stops on an underground line. Seven kept days reach muscle and thirty reach bone, and a missed day takes two away. Whatever is not daily becomes an organ that comes back when it is due.",
+    category: "home",
+    access: "pangolin",
+    demoUrl: "https://corpore-demo.orkhyd.com",
+    repoUrl: "https://github.com/Orkhyd/corpore-demo",
+    runtime: "Bun · Hono · PWA",
+    database: "bun:sqlite",
+    stack: ["Bun", "Hono", "SQLite", "Vite", "SVG", "Service Worker"],
+    highlights: [
+      "One set of habits, three views, each with its own paper, type and gestures",
+      "Works without a connection: changes wait on the device and are sent once",
+      "Every picture comes from public-domain or openly licensed plates, credited in the app",
+      "Public demo running the real Bun backend in the browser on SQLite WASM",
+    ],
+    metrics: [
+      { label: "Views", value: "3" },
+      { label: "To bone", value: "30 days" },
+      { label: "Demo", value: "In-browser" },
+    ],
+    connectsTo: [],
+    palette: {
+      accent: "#8E2B27",
+      accentSoft: "rgba(142, 43, 39, 0.14)",
+      surface: "#93A8B0",
+      ink: "#1C1A24",
+      flood: "#93A8B0",
+      onFlood: "#1C1A24",
+    },
+  },
 ] as const;
 
 export const PROJECT_CATEGORIES = [
@@ -354,6 +390,7 @@ export function getDemoStatusPayload(): StatusPayload {
     "tone-coach": 12,
     "rdlc-studio": 21,
     paragraffe: 15,
+    corpore: 10,
   };
   const services = Object.fromEntries(
     TOWER_PROJECTS.map((project) => {

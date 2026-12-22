@@ -1,13 +1,23 @@
 import { describe, expect, test } from "bun:test";
 import { TOWER_PROJECTS, getDemoStatusPayload } from "../shared/projects";
 import type { ProjectId, ServiceState, StatusPayload } from "../shared/types";
+import {
+  FIRST_DAY,
+  HABITS,
+  depthOf,
+  isWhole,
+  layerOf,
+  nextDay,
+  toggle,
+} from "../web/src/components/previews/corporeHabits";
 import { healthLine, serviceLine } from "../web/src/lib/health";
 import { extendQuery, findProject, matchIn } from "../web/src/lib/search";
 
 describe("recherche au clavier", () => {
   test("le début du nom passe avant le début d'un mot, puis avant le milieu", () => {
     expect(findProject("l")).toBe("limblight");
-    expect(findProject("co")).toBe("tone-coach");
+    expect(findProject("co")).toBe("corpore");
+    expect(findProject("coa")).toBe("tone-coach");
     expect(findProject("studio")).toBe("rdlc-studio");
     expect(findProject("graffe")).toBe("paragraffe");
     expect(findProject("zz")).toBeUndefined();
@@ -107,5 +117,40 @@ describe("couleurs du catalogue", () => {
       );
       expect({ id, ok: (light + 0.05) / (dark + 0.05) >= 4.5 }).toEqual({ id, ok: true });
     }
+  });
+});
+
+describe("aperçu de Corpore", () => {
+  const habit = (id: string) => {
+    const found = HABITS.find((entry) => entry.id === id);
+    if (!found) {
+      throw new Error(id);
+    }
+    return found;
+  };
+
+  test("muscle à 7 jours, os à 30", () => {
+    expect([6, 7, 29, 30].map(layerOf)).toEqual(["skin", "muscle", "muscle", "bone"]);
+    const read = toggle(FIRST_DAY, habit("read"));
+    expect(read.news).toBe("Read has reached bone, after 30 days.");
+    expect(depthOf(toggle(read, habit("read")), "read")).toBe(29);
+  });
+
+  test("un jour manqué en retire deux et l'os se fait tout seul", () => {
+    const next = nextDay(FIRST_DAY);
+    expect(depthOf(next, "read")).toBe(27);
+    expect(depthOf(next, "piano")).toBe(1);
+    expect(depthOf(next, "stretch")).toBe(13);
+    expect(next.today).toEqual(["water", "bed"]);
+    expect(next.news).toBe("A new day. 4 habits lost two days for being missed.");
+  });
+
+  test("la journée complète est reconnue", () => {
+    const whole = HABITS.filter(({ id }) => !FIRST_DAY.today.includes(id)).reduce(
+      toggle,
+      FIRST_DAY,
+    );
+    expect(isWhole(whole)).toBe(true);
+    expect(nextDay(whole).news).toBe("A new day. Nothing was missed, and bone does itself.");
   });
 });

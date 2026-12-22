@@ -108,3 +108,30 @@
   unicode-range:
     U+20-7E, U+B7, U+E6, U+F0, U+14B, U+250-252, U+254, U+259-25D, U+261, U+26A-26B, U+279, U+27E, U+281, U+283, U+28A, U+28C, U+292, U+294, U+2B0, U+2C8, U+2CC, U+2D0, U+3B8, U+2013, U+2019;
 }
+@font-face {
+  font-family: "IM Fell DW Pica";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./im-fell-dw-pica-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Grenze Gotisch";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./grenze-gotisch-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("./inter-tight-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

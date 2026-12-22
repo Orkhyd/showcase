@@ -2,6 +2,7 @@ import { stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { Hono } from "hono";
 import { getDemoStatusPayload } from "../shared/projects";
+import { isFromHome, withoutPrivateLinks } from "./home-network";
 import { type FetchLike, type ProbeService, createProbeService } from "./probes";
 
 export interface AppOptions {
@@ -104,7 +105,7 @@ export function createApp(options: AppOptions = {}): Hono {
       return c.json(getDemoStatusPayload());
     }
     const payload = await probes.getStatus({ refresh: c.req.query("refresh") === "1" });
-    return c.json(payload);
+    return c.json(isFromHome(c.req.raw) ? payload : withoutPrivateLinks(payload));
   });
 
   app.all("/api/*", (c) => c.json({ error: "Not found" }, 404));
