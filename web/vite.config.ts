@@ -39,6 +39,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
+      assetsInlineLimit: (file) => (file.endsWith(".woff2") ? false : undefined),
       outDir: demo ? "dist-demo" : "dist",
       emptyOutDir: true,
     },

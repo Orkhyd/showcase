@@ -1,150 +1,168 @@
-import { BookOpen, Send, Star, StarHalf } from "lucide-react";
+import { Check } from "lucide-react";
 import { useState } from "react";
-import type { PreviewProps } from "./Preview";
+import { ALBUMS, type Album, Cover } from "./albums";
 
-const TRACKS: readonly { title: string; heard: boolean }[] = [
-  { title: "Cherry-coloured Funk", heard: true },
-  { title: "Pitch the Baby", heard: true },
-  { title: "Iceblink Luck", heard: true },
-  { title: "Fifty-fifty Clown", heard: true },
-  { title: "Heaven or Las Vegas", heard: true },
-  { title: "I Wear Your Ring", heard: true },
-  { title: "Fotzepolitic", heard: false },
-  { title: "Wolf in the Breast", heard: true },
-  { title: "Road, River and Rail", heard: true },
-  { title: "Frou-frou Foxes in Midsummer Fires", heard: true },
-];
+const DIARY_YEAR = 2026;
+const HALVES = Array.from({ length: 10 }, (_, index) => index + 1);
+const WORDS = [
+  "Tap to rate",
+  "Awful",
+  "Bad",
+  "Weak",
+  "Below average",
+  "Average",
+  "Fine",
+  "Good",
+  "Great",
+  "Excellent",
+  "All-time favourite",
+] as const;
 
-const STEPS = Array.from({ length: 10 }, (_, index) => (index + 1) / 2);
-
-interface Entry {
-  date: string;
-  album: string;
-  score: number;
-  fresh?: boolean;
+interface Progress {
+  rating: number;
+  done: number;
 }
 
-const PAST: readonly Entry[] = [
-  { date: "2026-12-01", album: "Broadcast · Haha Sound", score: 4 },
-  { date: "2026-11-29", album: "Talk Talk · Spirit of Eden", score: 5 },
-];
+interface Step {
+  title: string;
+  waiting: string;
+  finished: string;
+  action: string;
+}
 
-function Stars({ score }: { score: number }) {
-  return (
-    <span className="rr-stars" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => {
-        const slot = index + 1;
-        if (score >= slot) {
-          return <Star key={slot} size={16} fill="currentColor" />;
-        }
-        if (score >= slot - 0.5) {
-          return <StarHalf key={slot} size={16} fill="currentColor" />;
-        }
-        return <Star key={slot} size={16} opacity={0.35} />;
-      })}
-    </span>
+function stepsFor(album: Album, rating: number): readonly Step[] {
+  const steps: Step[] = [
+    {
+      title: "Save the rating",
+      waiting: "On your server first",
+      finished: `${stars(rating)}, kept on your server`,
+      action: "Save",
+    },
+    {
+      title: "Put it on RateYourMusic",
+      waiting: "Fills the stars on the release page",
+      finished: "Applied to the release page",
+      action: "Apply",
+    },
+  ];
+  if (album.year === DIARY_YEAR) {
+    steps.push({
+      title: "Add it to the 2026 diary",
+      waiting: "Under the day you finished it",
+      finished: "In the diary",
+      action: "Add",
+    });
+  }
+  return steps;
+}
+
+function stars(rating: number): string {
+  return (rating / 2).toFixed(1);
+}
+
+export function RecordsRecapPreview() {
+  const [index, setIndex] = useState(0);
+  const [progress, setProgress] = useState<readonly Progress[]>(() =>
+    ALBUMS.map((_, at) => ({ rating: at === 0 ? 8 : 0, done: 0 })),
   );
-}
+  const album = ALBUMS[index] as Album;
+  const { rating, done } = progress[index] as Progress;
+  const steps = stepsFor(album, rating);
 
-export function RecordsRecapPreview(_props: PreviewProps) {
-  const [score, setScore] = useState<number | null>(null);
-  const [hover, setHover] = useState<number | null>(null);
-  const [diary, setDiary] = useState<Entry[]>([...PAST]);
-  const heard = TRACKS.filter((track) => track.heard).length;
-  const shown = hover ?? score;
-  const synced = diary.some((entry) => entry.fresh);
+  const update = (change: Partial<Progress>) =>
+    setProgress((all) => all.map((entry, at) => (at === index ? { ...entry, ...change } : entry)));
 
-  const sync = () => {
-    if (score === null) {
-      return;
-    }
-    setDiary((list) => [
-      { date: "2026-12-03", album: "Cocteau Twins · Heaven or Las Vegas", score, fresh: true },
-      ...list.filter((entry) => !entry.fresh),
-    ]);
+  const finished = (at: number) => {
+    const entry = progress[at];
+    const other = ALBUMS[at];
+    return Boolean(entry && other && entry.done >= stepsFor(other, entry.rating).length);
   };
 
+  const waiting = ALBUMS.filter((_, at) => !finished(at)).length;
+  const next = ALBUMS.findIndex((_, at) => at !== index && !finished(at));
+
   return (
-    <div>
-      <div className="rr-head">
-        <div className="rr-cover" aria-hidden="true">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <rect width="100" height="100" fill="#2a1f3d" />
-            <circle cx="62" cy="40" r="30" fill="#c86b98" />
-            <circle cx="40" cy="58" r="24" fill="#8b5cf6" opacity="0.85" />
-            <rect x="0" y="84" width="100" height="16" fill="#f3eeff" />
-          </svg>
-        </div>
-        <div className="grid gap-1 min-w-0">
-          <p className="p-label">Full listen detected · Last.fm poll 21:04</p>
-          <p className="rr-album">Heaven or Las Vegas</p>
-          <p className="text-sm">
-            Cocteau Twins · 1990 ·{" "}
-            <span className="p-accent">
-              {heard}/{TRACKS.length} tracks, {Math.round((heard / TRACKS.length) * 100)}%
-            </span>
-          </p>
-          <div className="rr-tracks" aria-hidden="true">
-            {TRACKS.map((track) => (
-              <span key={track.title} data-heard={track.heard} title={track.title} />
-            ))}
+    <div className="rr">
+      <div className="rr-card">
+        <div className="rr-album">
+          <Cover album={album} />
+          <div>
+            <p>
+              {album.heard} of {album.tracks} tracks, finished {album.finished}
+            </p>
+            <h3>{album.title}</h3>
+            <p>
+              {album.artist}, {album.year}
+            </p>
           </div>
         </div>
-      </div>
 
-      <div className="rr-rate">
-        <p className="text-sm">
-          <Send size={14} aria-hidden="true" className="p-accent inline -mt-0.5 mr-1.5" />
-          Telegram: <b>How was Heaven or Las Vegas?</b> One tap on RYM's scale.
+        <p className="rr-number">
+          <b>{rating ? stars(rating) : "–"}</b> {WORDS[rating]}
         </p>
-        <fieldset className="rr-scale" onMouseLeave={() => setHover(null)}>
-          <legend className="sr-only">Rating, 0.5 to 5 stars</legend>
-          {STEPS.map((step) => (
-            <label
-              key={step}
-              className="rr-step"
-              data-filled={hover === null && score !== null && step <= score}
-              data-preview={hover !== null && step <= hover}
-              onMouseEnter={() => setHover(step)}
-            >
+        <fieldset className="rr-scale">
+          <legend className="sr-only">Rating out of 5</legend>
+          {HALVES.map((half) => (
+            <label key={half} data-on={half <= rating}>
               <input
                 type="radio"
-                name="rr-score"
+                name="rr-rating"
                 className="sr-only"
-                value={step}
-                checked={score === step}
-                onChange={() => setScore(step)}
+                checked={half === rating}
+                onChange={() => update({ rating: half, done: 0 })}
               />
-              {step.toFixed(1)}
-              <span className="sr-only"> stars</span>
+              <span aria-hidden="true">{half % 2 ? "" : half / 2}</span>
+              <span className="sr-only">{stars(half)} stars</span>
             </label>
           ))}
         </fieldset>
-        <div className="rr-readout">
-          <b className="data">{shown === null ? "–.–" : shown.toFixed(1)}</b>
-          <Stars score={shown ?? 0} />
-          <button
-            type="button"
-            className="p-btn ml-auto"
-            data-variant="accent"
-            disabled={score === null || synced}
-            onClick={sync}
-          >
-            <BookOpen size={15} aria-hidden="true" />
-            {synced ? "In the Diary" : "Sync to 2026 Diary"}
-          </button>
-        </div>
+
+        <ol className="rr-steps">
+          {steps.map((step, at) => {
+            const isDone = at < done;
+            const isNow = at === done && rating > 0;
+            return (
+              <li key={step.title} data-state={isDone ? "done" : isNow ? "now" : "later"}>
+                <span className="rr-dot">
+                  {isDone ? <Check size={13} aria-hidden="true" /> : null}
+                </span>
+                <span>
+                  <b>{step.title}</b>
+                  <small>{isDone ? step.finished : step.waiting}</small>
+                </span>
+                {isNow ? (
+                  <button type="button" onClick={() => update({ done: done + 1 })}>
+                    {step.action}
+                  </button>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
       </div>
 
-      <ul className="rr-diary" aria-label="Listener's Diary, newest first" aria-live="polite">
-        {diary.map((entry) => (
-          <li key={`${entry.date}-${entry.album}`} data-fresh={entry.fresh === true}>
-            <span className="data">{entry.date}</span>
-            <span>{entry.album}</span>
-            <span className="data">{entry.score.toFixed(1)}★</span>
-          </li>
-        ))}
-      </ul>
+      <div className="rr-queue">
+        <h3>{waiting ? `${waiting} to finish` : "All caught up"}</h3>
+        <ul>
+          {ALBUMS.map((entry, at) => (
+            <li key={entry.title}>
+              <button type="button" aria-pressed={at === index} onClick={() => setIndex(at)}>
+                <Cover album={entry} />
+                <span>
+                  <b>{entry.title}</b>
+                  <small>{finished(at) ? "Finished" : entry.artist}</small>
+                </span>
+                <em>{progress[at]?.done ? stars(progress[at].rating) : ""}</em>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {finished(index) && next >= 0 ? (
+          <button type="button" className="rr-next" onClick={() => setIndex(next)}>
+            Next album
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }

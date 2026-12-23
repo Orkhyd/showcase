@@ -24,7 +24,7 @@ function Body({ id, onJump }: { id: ProjectId } & PreviewProps) {
     case "c-limb":
       return <CLimbPreview onJump={onJump} />;
     case "records-recap":
-      return <RecordsRecapPreview onJump={onJump} />;
+      return <RecordsRecapPreview />;
     case "familly":
       return <FamillyPreview />;
     case "az900-trainer":
