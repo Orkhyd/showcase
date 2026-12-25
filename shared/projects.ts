@@ -230,14 +230,14 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     codename: "tone-coach",
     tagline: "Say a Mandarin word and see whether your tones match.",
     summary:
-      "Local Mandarin Chinese tone studio pairing Praat/Parselmouth F0 pitch tracking, a 4×5 tone-pair mastery matrix with sandhi rules, native Edge TTS references, and one colour and one shape for each tone.",
+      "Local Mandarin Chinese tone studio pairing Praat-style F0 pitch tracking rewritten in Blood, a 4×5 tone-pair mastery matrix with sandhi rules, native Edge TTS references, and one colour and one shape for each tone.",
     category: "learning",
     access: "pangolin",
     demoUrl: "https://tone-coach-demo.orkhyd.com",
     repoUrl: "https://github.com/Orkhyd/tone-coach-demo",
-    runtime: "Python 3.14 · FastAPI",
+    runtime: "Blood 0.0.19 · Python 3.14",
     database: "Disk TTS cache",
-    stack: ["FastAPI", "Parselmouth", "NumPy", "SciPy", "Edge TTS", "SVG Chao"],
+    stack: ["Blood", "FastAPI", "NumPy", "Edge TTS", "SVG Chao"],
     highlights: [
       "Your pitch drawn live over the shape of the tone, on a 5-level Chao staff",
       "4×5 Mandarin tone-pair drill matrix with automatic half-3rd and 3+3 sandhi cues",
@@ -245,7 +245,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       "Hardened read-only Unraid container with voice-range calibration",
     ],
     metrics: [
-      { label: "Pitch", value: "Praat F0" },
+      { label: "Pitch", value: "Blood F0" },
       { label: "Matrix", value: "4×5 pairs" },
       { label: "Audio", value: "Edge TTS" },
     ],
