@@ -6,9 +6,11 @@ import { CorporePreview } from "./CorporePreview";
 import { FamillyPreview } from "./FamillyPreview";
 import { LimbRumPreview } from "./LimbRumPreview";
 import { LimblightPreview } from "./LimblightPreview";
+import { NoodlePreview } from "./NoodlePreview";
 import { ParagraffePreview } from "./ParagraffePreview";
 import { RdlcStudioPreview } from "./RdlcStudioPreview";
 import { RecordsRecapPreview } from "./RecordsRecapPreview";
+import { RubricPreview } from "./RubricPreview";
 import { ToneCoachPreview } from "./ToneCoachPreview";
 
 export interface PreviewProps {
@@ -37,6 +39,10 @@ function Body({ id, onJump }: { id: ProjectId } & PreviewProps) {
       return <ParagraffePreview />;
     case "corpore":
       return <CorporePreview />;
+    case "noodle":
+      return <NoodlePreview />;
+    case "rubric":
+      return <RubricPreview />;
   }
 }
 

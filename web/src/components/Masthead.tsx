@@ -18,7 +18,7 @@ export function Masthead({ feed, visitor }: MastheadProps) {
     <header className="ix-top">
       <h1>Tower</h1>
       <p aria-live="polite">
-        {visitor ? "Ten apps I built, running on one server at home." : statusLine(feed)}
+        {visitor ? "Twelve apps I built, running on one server at home." : statusLine(feed)}
       </p>
       {!visitor && feed.source === "fallback" ? (
         <button type="button" onClick={feed.refresh}>

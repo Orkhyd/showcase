@@ -367,6 +367,73 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
       onFlood: "#1C1A24",
     },
   },
+  {
+    id: "noodle",
+    name: "Noodle",
+    codename: "noodle",
+    tagline: "One page where a class puts the projects it builds.",
+    summary:
+      "A shared page for a class. Add an address and a title, and Noodle opens the site in its own browser, takes its picture and suggests the rest. Anyone can look or follow a project, and followers get a notification for each new version. Claude, ChatGPT or Cursor can connect and publish for their owner.",
+    category: "learning",
+    access: "pangolin",
+    repoUrl: "https://github.com/Orkhyd/noodle",
+    runtime: "Node 24 · Hono",
+    database: "SQLite",
+    stack: ["Node 24", "TypeScript", "Hono", "SQLite", "Playwright", "MCP", "Web Push"],
+    highlights: [
+      "Takes the picture of each site itself, in a sandboxed Chromium that can only reach public addresses",
+      "Remote MCP server with its own OAuth: an AI only sees the projects of the person who connected it",
+      "Follow a project without an account and get a push notification for each version",
+      "No build step and no framework in the browser",
+    ],
+    metrics: [
+      { label: "Pictures", value: "Chromium" },
+      { label: "Agents", value: "MCP + OAuth" },
+      { label: "Alerts", value: "Web Push" },
+    ],
+    connectsTo: [],
+    palette: {
+      accent: "#F58021",
+      accentSoft: "rgba(245, 128, 33, 0.16)",
+      surface: "#FFFFFF",
+      ink: "#121214",
+      flood: "#F58021",
+      onFlood: "#15181C",
+    },
+  },
+  {
+    id: "rubric",
+    name: "Rubric",
+    codename: "rubric",
+    tagline: "Seven crafts taught from zero, each idea with something to try.",
+    summary:
+      "Self-paced courses in typography, shaders, music theory, colour, linear algebra, sound and painting. A lesson is a short text, a tool that shows the idea at work, an exercise and a test. Progress stays in the reader's browser.",
+    category: "learning",
+    access: "pangolin",
+    runtime: "Static pages · nginx",
+    database: "The reader's browser",
+    stack: ["HTML", "CSS", "JavaScript", "WebGL", "Web Audio", "SVG", "nginx"],
+    highlights: [
+      "Shaders are edited in the page, with challenges checked automatically",
+      "Synthesizer, notation, formulas and charts are drawn by the page, with no library",
+      "389 painting styles, with public-domain pictures credited one by one",
+      "Each course is a single page, assembled by one script without dependencies",
+    ],
+    metrics: [
+      { label: "Courses", value: "7" },
+      { label: "Pages", value: "282" },
+      { label: "Libraries", value: "0" },
+    ],
+    connectsTo: [],
+    palette: {
+      accent: "#FF4F30",
+      accentSoft: "rgba(255, 79, 48, 0.14)",
+      surface: "#FFFFFF",
+      ink: "#17120F",
+      flood: "#FFD3C7",
+      onFlood: "#17120F",
+    },
+  },
 ] as const;
 
 export const PROJECT_CATEGORIES = [
@@ -391,6 +458,8 @@ export function getDemoStatusPayload(): StatusPayload {
     "rdlc-studio": 21,
     paragraffe: 15,
     corpore: 10,
+    noodle: 13,
+    rubric: 6,
   };
   const services = Object.fromEntries(
     TOWER_PROJECTS.map((project) => {

@@ -5,7 +5,7 @@ import { STATE_LABEL } from "../lib/health";
 import { type LinkMap, launchTarget, openLabel } from "../lib/links";
 import { PROJECTS, floodStyle } from "../lib/projects";
 import type { RoutePreference } from "../lib/routes";
-import { matchIn } from "../lib/search";
+import { matchIn, shortestQuery } from "../lib/search";
 
 interface AppListProps {
   selectedId: ProjectId | null;
@@ -73,7 +73,7 @@ export function AppList({
                 aria-expanded={narrow ? isCurrent : undefined}
                 onClick={() => onPick(project.id)}
               >
-                <kbd>{project.hotkey}</kbd>
+                <kbd>{project.hotkey ?? shortestQuery(project.id, project.name)}</kbd>
                 <AppName name={project.name} query={isCurrent ? query : ""} />
               </button>
               {stateLabel ? <em>{stateLabel}</em> : null}

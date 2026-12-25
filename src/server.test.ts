@@ -137,9 +137,11 @@ describe("GET /api/status", () => {
     expect(payload.host).toBe("tower");
   });
 
-  test("the catalog holds ten projects on consecutive hotkeys", () => {
-    expect(TOWER_PROJECTS.map((project) => project.hotkey).join("")).toBe("1234567890");
-    expect(getDemoStatusPayload().totalCount).toBe(10);
+  test("the first ten projects have consecutive hotkeys, the next ones have none", () => {
+    const hotkeys = TOWER_PROJECTS.map((project) => project.hotkey);
+    expect(hotkeys.slice(0, 10).join("")).toBe("1234567890");
+    expect(hotkeys.slice(10)).toEqual([undefined, undefined]);
+    expect(getDemoStatusPayload().totalCount).toBe(12);
   });
 
   test("getDemoStatusPayload only exposes public demo URLs", () => {

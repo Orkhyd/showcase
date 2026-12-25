@@ -33,6 +33,16 @@ export function findProject(query: string): ProjectId | undefined {
   return ranked[0]?.id;
 }
 
+export function shortestQuery(id: ProjectId, name: string): string {
+  const letters = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  for (let length = 1; length < letters.length; length++) {
+    if (findProject(letters.slice(0, length)) === id) {
+      return letters.slice(0, length);
+    }
+  }
+  return letters;
+}
+
 export function extendQuery(typed: string, key: string): string | null {
   const char = key.toLowerCase();
   if (typed && /^[a-z0-9 -]$/.test(char) && findProject(typed + char)) {

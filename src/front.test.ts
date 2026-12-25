@@ -10,8 +10,22 @@ import {
   nextDay,
   toggle,
 } from "../web/src/components/previews/corporeHabits";
+import {
+  CLASS_PROJECTS,
+  NEW_PROJECT,
+  addressOf,
+  tagsOf,
+  withTag,
+} from "../web/src/components/previews/noodleProjects";
+import {
+  ALL_PAGES,
+  LABS,
+  greyContrast,
+  noteName,
+  squareWave,
+} from "../web/src/components/previews/rubricLabs";
 import { healthLine, serviceLine } from "../web/src/lib/health";
-import { extendQuery, findProject, matchIn } from "../web/src/lib/search";
+import { extendQuery, findProject, matchIn, shortestQuery } from "../web/src/lib/search";
 
 describe("recherche au clavier", () => {
   test("le début du nom passe avant le début d'un mot, puis avant le milieu", () => {
@@ -39,6 +53,14 @@ describe("recherche au clavier", () => {
     expect(extendQuery("", "5")).toBeNull();
     expect(extendQuery("lim", "5")).toBeNull();
     expect(extendQuery("az", "9")).toBe("az9");
+  });
+
+  test("sans chiffre, une application montre les lettres qui la choisissent", () => {
+    const beyond = TOWER_PROJECTS.filter(({ hotkey }) => hotkey === undefined);
+    expect(beyond.map(({ id, name }) => shortestQuery(id, name))).toEqual(["n", "ru"]);
+    for (const { id, name } of beyond) {
+      expect(findProject(shortestQuery(id, name))).toBe(id);
+    }
   });
 
   test("les touches de contrôle sont ignorées", () => {
@@ -152,5 +174,71 @@ describe("aperçu de Corpore", () => {
     );
     expect(isWhole(whole)).toBe(true);
     expect(nextDay(whole).news).toBe("A new day. Nothing was missed, and bone does itself.");
+  });
+});
+
+describe("aperçu de Noodle", () => {
+  test("les étiquettes comptent et filtrent les projets", () => {
+    const projects = [NEW_PROJECT, ...CLASS_PROJECTS];
+    for (const { tag, count } of tagsOf(projects)) {
+      expect(withTag(projects, tag)).toHaveLength(count);
+    }
+    expect(tagsOf(projects).map(({ tag }) => tag)).toEqual([
+      "Tout",
+      "cuisine",
+      "jeu",
+      "école",
+      "nature",
+    ]);
+  });
+
+  test("chaque projet a une adresse réservée aux exemples", () => {
+    const addresses = [NEW_PROJECT, ...CLASS_PROJECTS].map(addressOf);
+    expect(addresses).toEqual([
+      "frigo.example",
+      "serpent.example",
+      "fiches.example",
+      "planter.example",
+      "meteo.example",
+    ]);
+  });
+});
+
+describe("aperçu de Rubric", () => {
+  const read = (id: string, first: number, second: number) =>
+    LABS.find((lab) => lab.id === id)?.read(first, second);
+
+  test("les pages des cours font le total affiché dans le catalogue", () => {
+    const rubric = TOWER_PROJECTS.find(({ id }) => id === "rubric");
+    expect(rubric?.metrics.map(({ value }) => value)).toEqual([
+      String(LABS.length),
+      String(ALL_PAGES),
+      "0",
+    ]);
+  });
+
+  test("le contraste suit la formule WCAG et n'est jamais arrondi vers le haut", () => {
+    expect(greyContrast(0, 100)).toBeCloseTo(21, 5);
+    expect(greyContrast(40, 40)).toBe(1);
+    expect(read("colour", 0, 100)).toStartWith("21.0 to 1.");
+  });
+
+  test("les intervalles sont nommés depuis la note choisie", () => {
+    expect(noteName(14)).toBe("D");
+    expect(read("music", 0, 7)).toStartWith("C to G. A perfect fifth");
+    expect(read("music", 9, 3)).toStartWith("A to C. A minor third");
+  });
+
+  test("la série de Fourier dépasse au saut et tend vers un carré au milieu", () => {
+    expect(squareWave(400, 0.25)).toBeCloseTo(1, 2);
+    const peak = Math.max(...Array.from({ length: 2000 }, (_, at) => squareWave(24, at / 4000)));
+    expect(peak).toBeGreaterThan(1.17);
+    expect(peak).toBeLessThan(1.19);
+  });
+
+  test("le déterminant ne dépend pas du cisaillement", () => {
+    expect(read("linear", 1.5, 0.5)).toBe(read("linear", 1.5, -1.2));
+    expect(read("linear", 0, 1)).toContain("squashed flat");
+    expect(read("linear", -1, 0)).toContain("turned over");
   });
 });

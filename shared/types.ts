@@ -8,7 +8,9 @@ export type ProjectId =
   | "tone-coach"
   | "rdlc-studio"
   | "paragraffe"
-  | "corpore";
+  | "corpore"
+  | "noodle"
+  | "rubric";
 
 export type ProjectCategory = "cinema" | "music" | "home" | "learning" | "workbench";
 
@@ -28,7 +30,7 @@ export interface ProjectMetric {
 
 export interface ProjectItem {
   id: ProjectId;
-  hotkey: string;
+  hotkey?: string;
   name: string;
   codename: string;
   tagline: string;
