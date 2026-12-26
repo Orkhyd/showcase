@@ -235,7 +235,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     access: "pangolin",
     demoUrl: "https://tone-coach-demo.orkhyd.com",
     repoUrl: "https://github.com/Orkhyd/tone-coach-demo",
-    runtime: "Blood 0.0.19 · Python 3.14",
+    runtime: "Blood 0.0.23 · Python 3.14",
     database: "Disk TTS cache",
     stack: ["Blood", "FastAPI", "NumPy", "Edge TTS", "SVG Chao"],
     highlights: [
@@ -273,7 +273,7 @@ export const TOWER_PROJECTS: readonly ProjectItem[] = [
     repoUrl: "https://github.com/Orkhyd/rdlc-studio",
     runtime: ".NET 8 · React",
     database: "RDLC files on disk",
-    stack: ["React", ".NET 8", "ReportViewerCore", "PDFium", "MCP"],
+    stack: ["React", ".NET 8", "Blood", "ReportViewerCore", "PDFium", "MCP"],
     highlights: [
       "Lossless editor: untouched RDLC XML stays byte-identical after every edit",
       "Live ReportViewerCore PDF with click-to-select spots on the rendered page",
